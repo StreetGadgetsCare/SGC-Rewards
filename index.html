@@ -2,299 +2,595 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101827">
-  <title>SGC Rewards | Street Gadgets Care</title>
-  <meta name="description" content="Join SGC Rewards, refer customers to Street Gadgets Care and earn rewards. Joining is free.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>SGC Rewards | Street Gadgets Care</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f5f7fa;
-      color: #172033;
-      line-height: 1.6;
-    }
-
-    header {
-      background: #101827;
-      color: white;
-      padding: 19px 6%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .brand {
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: .4px;
-    }
-
-    .brand span {
-      color: #f5b82e;
-    }
-
-    .tagline {
-      font-size: 11px;
-      color: #cbd5e1;
-      letter-spacing: 1.4px;
-    }
-
-    .hero {
-      background: #101827;
-      color: white;
-      padding: 75px 7% 85px;
-      text-align: center;
-    }
-
-    .label {
-      display: inline-block;
-      color: #f5b82e;
-      border: 1px solid #64748b;
-      border-radius: 30px;
-      padding: 6px 17px;
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 1px;
-      margin-bottom: 22px;
-    }
-
-    .hero h1 {
-      font-size: clamp(34px, 6vw, 57px);
-      line-height: 1.13;
-      max-width: 800px;
-      margin: auto;
-    }
-
-    .hero h1 span {
-      color: #f5b82e;
-    }
-
-    .hero p {
-      max-width: 620px;
-      margin: 22px auto 30px;
-      color: #d4dbe5;
-      font-size: 16px;
-    }
-
-    .button {
-      display: inline-block;
-      background: #f5b82e;
-      color: #101827;
-      padding: 13px 27px;
-      border-radius: 7px;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 15px;
-    }
-
-    .button:hover {
-      background: #ffd36b;
-    }
-
-    .free-note {
-      margin-top: 15px;
-      color: #cbd5e1;
-      font-size: 13px;
-    }
-
-    main {
-      max-width: 1100px;
-      margin: auto;
-      padding: 55px 6%;
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 32px;
-    }
-
-    .section-heading h2 {
-      font-size: 29px;
-      color: #101827;
-      margin-bottom: 8px;
-    }
-
-    .section-heading p {
-      color: #64748b;
-    }
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .step {
-      background: white;
-      border: 1px solid #e5eaf0;
-      border-radius: 12px;
-      padding: 25px;
-    }
-
-    .step-number {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: #fff3d5;
-      color: #9a6500;
-      font-weight: 800;
-      margin-bottom: 15px;
-    }
-
-    .step h3 {
-      margin-bottom: 8px;
-      font-size: 18px;
-    }
-
-    .step p {
-      color: #64748b;
-      font-size: 14px;
-    }
-
-    .join-section {
-      background: white;
-      border: 1px solid #e5eaf0;
-      border-radius: 12px;
-      padding: 35px 22px;
-      text-align: center;
-      margin-top: 48px;
-    }
-
-    .join-section h2 {
-      margin-bottom: 10px;
-      font-size: 26px;
-    }
-
-    .join-section p {
-      color: #64748b;
-      max-width: 600px;
-      margin: 0 auto 20px;
-    }
-
-    .coming-soon {
-      display: inline-block;
-      background: #eef2f7;
-      color: #475569;
-      padding: 8px 15px;
-      border-radius: 5px;
-      font-size: 13px;
-      font-weight: bold;
-    }
-
-    footer {
-      background: #101827;
-      color: #cbd5e1;
-      text-align: center;
-      padding: 27px 15px;
-      font-size: 13px;
-    }
-
-    footer strong {
-      color: white;
-    }
-
-    @media (max-width: 700px) {
-      .steps {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        padding: 58px 6%;
-      }
-
-      header {
-        padding: 17px 5%;
-      }
-    }
-  </style>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#f3f5f8;color:#172033;line-height:1.6}
+header{background:#101827;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:800}
+.brand span{color:#f5b82e}
+.tagline{font-size:11px;color:#cbd5e1;letter-spacing:1px}
+main{max-width:1050px;margin:35px auto;padding:0 18px}
+.hero{background:#101827;color:white;text-align:center;padding:48px 20px;border-radius:12px;margin-bottom:25px}
+.hero h1{font-size:clamp(30px,5vw,44px);line-height:1.2}
+.hero h1 span{color:#f5b82e}
+.hero p{color:#d4dbe5;max-width:600px;margin:15px auto}
+.card{background:white;border:1px solid #e5eaf0;border-radius:12px;padding:24px;margin-bottom:20px}
+h2{font-size:22px;margin-bottom:15px;color:#101827}
+h3{font-size:17px;margin-bottom:8px}
+p.muted,.muted{color:#64748b;font-size:14px}
+input,select{width:100%;padding:13px;margin:7px 0 15px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px;background:white}
+label{font-size:13px;font-weight:bold;color:#334155}
+button,.button{display:inline-block;border:0;border-radius:7px;padding:13px 20px;background:#f5b82e;color:#101827;font-weight:bold;font-size:14px;cursor:pointer;text-decoration:none}
+button:hover,.button:hover{background:#ffd36b}
+button.secondary{background:#e8edf3;color:#172033}
+button.danger{background:#fee2e2;color:#991b1b}
+button:disabled{opacity:.6;cursor:not-allowed}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.tabs{display:flex;gap:10px;margin-bottom:18px}
+.tabs button{flex:1}
+.tabs button.active{background:#101827;color:white}
+.hidden{display:none!important}
+.message{padding:12px;border-radius:7px;margin:12px 0;font-size:14px;display:none}
+.message.error{display:block;background:#fee2e2;color:#991b1b}
+.message.success{display:block;background:#dcfce7;color:#166534}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.stat{background:#101827;color:white;padding:20px;border-radius:10px}
+.stat small{color:#cbd5e1;display:block}
+.stat strong{font-size:23px;display:block;margin-top:5px;overflow-wrap:anywhere}
+.code-box{background:#fff7e6;border:1px dashed #d99a16;padding:17px;border-radius:9px;margin:15px 0}
+.code-box strong{font-size:25px;letter-spacing:2px;color:#8a5a00}
+.record{border-bottom:1px solid #e5eaf0;padding:13px 0;font-size:14px}
+.record:last-child{border-bottom:0}
+.badge{display:inline-block;background:#eef2f7;padding:4px 9px;border-radius:20px;font-size:12px}
+footer{background:#101827;color:#cbd5e1;text-align:center;padding:25px;margin-top:40px;font-size:13px}
+footer strong{color:white}
+@media(max-width:650px){.stats{grid-template-columns:1fr}.hero{padding:35px 18px}.card{padding:19px}}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div>
-      <div class="brand">SGC <span>REWARDS</span></div>
-      <div class="tagline">STREET GADGETS CARE</div>
+<header>
+  <div>
+    <div class="brand">SGC <span>REWARDS</span></div>
+    <div class="tagline">STREET GADGETS CARE</div>
+  </div>
+  <div class="tagline">REPAIR . RELIABLE . TRUSTED</div>
+</header>
+
+<main>
+
+<section id="welcome" class="hero">
+  <h1>Refer. Earn. <span>Get Rewarded.</span></h1>
+  <p>Join the Street Gadgets Care referral programme. Share our services, track your referrals and earn commissions on qualifying customers.</p>
+  <p><strong>FREE TO JOIN. SIMPLE TO USE.</strong></p>
+</section>
+
+<section id="authCard" class="card">
+  <div class="tabs">
+    <button id="loginTab" class="active" type="button">Login</button>
+    <button id="registerTab" class="secondary" type="button">Join SGC Rewards</button>
+  </div>
+
+  <div id="authMessage" class="message"></div>
+
+  <form id="loginForm">
+    <h2>Welcome Back</h2>
+    <label>Email address</label>
+    <input id="loginEmail" type="email" required autocomplete="email">
+    <label>Password</label>
+    <input id="loginPassword" type="password" required autocomplete="current-password">
+    <button type="submit" id="loginButton">Login to My Account</button>
+  </form>
+
+  <form id="registerForm" class="hidden">
+    <h2>Create Your Free Account</h2>
+    <p class="muted">Join the SGC Rewards programme and receive your unique referral code.</p>
+
+    <label>Full name</label>
+    <input id="fullName" type="text" required maxlength="100" autocomplete="name">
+
+    <label>Phone number</label>
+    <input id="phone" type="tel" required maxlength="20" placeholder="e.g. 0712345678" autocomplete="tel">
+
+    <label>Email address</label>
+    <input id="registerEmail" type="email" required autocomplete="email">
+
+    <label>Create password</label>
+    <input id="registerPassword" type="password" required minlength="8" autocomplete="new-password">
+
+    <button type="submit" id="registerButton">Create My Free Account</button>
+    <p class="muted" style="margin-top:12px">By registering, you agree to provide accurate information and follow the SGC Rewards programme rules.</p>
+  </form>
+</section>
+
+<section id="dashboard" class="hidden">
+
+  <div class="card">
+    <h2 id="greeting">My Dashboard</h2>
+    <p class="muted">Welcome to your Street Gadgets Care Rewards account.</p>
+    <div class="actions">
+      <button class="secondary" id="logoutButton" type="button">Logout</button>
     </div>
-    <div class="tagline">REPAIR . RELIABLE . TRUSTED</div>
-  </header>
+  </div>
 
-  <section class="hero">
-    <div class="label">WELCOME TO SGC REWARDS</div>
+  <div class="stats">
+    <div class="stat">
+      <small>My Referrals</small>
+      <strong id="referralCount">0</strong>
+    </div>
+    <div class="stat">
+      <small>Approved Commissions</small>
+      <strong id="approvedTotal">KSh 0</strong>
+    </div>
+    <div class="stat">
+      <small>Paid Commissions</small>
+      <strong id="paidTotal">KSh 0</strong>
+    </div>
+  </div>
 
-    <h1>Refer. Earn. <span>Get Rewarded.</span></h1>
+  <div class="card">
+    <h2>My Referral Code</h2>
+    <p class="muted">Share this code with customers who need our services.</p>
+    <div class="code-box">
+      <strong id="referralCode">Loading...</strong>
+    </div>
+    <div class="actions">
+      <button type="button" id="copyCodeButton">Copy Referral Code</button>
+      <button type="button" id="shareButton" class="secondary">Share on WhatsApp</button>
+    </div>
+  </div>
 
-    <p>
-      Share the services of Street Gadgets Care with friends,
-      family and businesses. Make referrals, track your progress
-      and earn commissions on qualifying customers.
-    </p>
+  <div class="card">
+    <h2>Submit a Referral</h2>
+    <p class="muted">Record a customer you have referred to Street Gadgets Care. Only submit their details with their permission.</p>
 
-    <a href="#join" class="button">JOIN FOR FREE</a>
+    <form id="referralForm">
+      <label>Customer name</label>
+      <input id="customerName" type="text" required maxlength="100">
 
-    <div class="free-note">Simple participation. No joining fee.</div>
-  </section>
+      <label>Customer phone number</label>
+      <input id="customerPhone" type="tel" required maxlength="20" placeholder="e.g. 0712345678">
 
-  <main>
-    <section>
-      <div class="section-heading">
-        <h2>How SGC Rewards Works</h2>
-        <p>Three simple steps to get started.</p>
-      </div>
+      <label>Service required</label>
+      <select id="serviceInterest" required>
+        <option value="">Select a service</option>
+        <option>Phone Repair</option>
+        <option>Laptop Repair</option>
+        <option>Phone Sales</option>
+        <option>Laptop Sales</option>
+        <option>Accessories</option>
+        <option>Professional Diagnostics</option>
+        <option>Other</option>
+      </select>
 
-      <div class="steps">
-        <div class="step">
-          <div class="step-number">1</div>
-          <h3>Join the Programme</h3>
-          <p>Create your rewards account and receive your unique referral code.</p>
-        </div>
+      <button type="submit" id="referralButton">Submit Referral</button>
+    </form>
+    <div id="referralMessage" class="message"></div>
+  </div>
 
-        <div class="step">
-          <div class="step-number">2</div>
-          <h3>Refer Customers</h3>
-          <p>Share your referral code with people who need our services.</p>
-        </div>
+  <div class="card">
+    <h2>My Referrals</h2>
+    <div id="referralList"><p class="muted">Loading referrals...</p></div>
+  </div>
 
-        <div class="step">
-          <div class="step-number">3</div>
-          <h3>Earn Rewards</h3>
-          <p>Track qualifying referrals, commissions and your rewards progress.</p>
-        </div>
-      </div>
-    </section>
+  <div class="card">
+    <h2>My Commissions</h2>
+    <p class="muted">Commissions are reviewed and approved by Street Gadgets Care.</p>
+    <div id="commissionList"><p class="muted">Loading commissions...</p></div>
+  </div>
 
-    <section class="join-section" id="join">
-      <h2>Your Referrals Can Earn You Rewards.</h2>
-      <p>
-        SGC Rewards is being prepared. Account registration,
-        referral tracking and rewards features will be available
-        once the application setup is complete.
-      </p>
-      <span class="coming-soon">REGISTRATION COMING SOON</span>
-    </section>
-  </main>
+  <div class="card">
+    <h2>Request M-Pesa Payout</h2>
+    <p class="muted">Submit a payout request for review. Payment is not automatic.</p>
 
-  <footer>
-    <strong>STREET GADGETS CARE</strong>
-    <p>REPAIR . RELIABLE . TRUSTED</p>
-    <p>© <span id="year"></span> Street Gadgets Care. All rights reserved.</p>
-  </footer>
+    <form id="payoutForm">
+      <label>Amount (KSh)</label>
+      <input id="payoutAmount" type="number" min="1" step="1" required>
 
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+      <label>M-Pesa phone number</label>
+      <input id="mpesaPhone" type="tel" maxlength="20" required placeholder="e.g. 0712345678">
+
+      <button type="submit" id="payoutButton">Submit Payout Request</button>
+    </form>
+    <div id="payoutMessage" class="message"></div>
+    <div id="payoutList"></div>
+  </div>
+
+  <div class="card">
+    <h2>Need Help?</h2>
+    <p class="muted">Contact Street Gadgets Care if you need assistance with your rewards account.</p>
+    <div class="actions">
+      <a class="button" href="https://wa.me/254114259961" target="_blank" rel="noopener">Contact Us on WhatsApp</a>
+    </div>
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  <strong>STREET GADGETS CARE</strong>
+  <p>REPAIR . RELIABLE . TRUSTED</p>
+  <p>© <span id="year"></span> Street Gadgets Care. All rights reserved.</p>
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* =========================================
+   SUPABASE CONNECTION
+   Insert your project's Publishable key below.
+   Never use a Secret or service_role key here.
+========================================= */
+
+const SUPABASE_URL = "https://xxfuypuesvfpfkyxeqwu.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_SB_PUBLISHABLE_KEY_HERE";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+let currentMember = null;
+
+function showMessage(elementId, message, type) {
+  const el = document.getElementById(elementId);
+  el.textContent = message;
+  el.className = "message " + type;
+}
+
+function formatMoney(amount) {
+  return "KSh " + Number(amount || 0).toLocaleString("en-KE", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2
+  });
+}
+
+function addRecord(container, title, details, status) {
+  const record = document.createElement("div");
+  record.className = "record";
+
+  const heading = document.createElement("strong");
+  heading.textContent = title;
+
+  const detail = document.createElement("div");
+  detail.className = "muted";
+  detail.textContent = details;
+
+  const badge = document.createElement("span");
+  badge.className = "badge";
+  badge.textContent = status;
+
+  record.append(heading, detail, badge);
+  container.appendChild(record);
+}
+
+document.getElementById("loginTab").addEventListener("click", () => {
+  document.getElementById("loginForm").classList.remove("hidden");
+  document.getElementById("registerForm").classList.add("hidden");
+  document.getElementById("loginTab").className = "active";
+  document.getElementById("registerTab").className = "secondary";
+});
+
+document.getElementById("registerTab").addEventListener("click", () => {
+  document.getElementById("registerForm").classList.remove("hidden");
+  document.getElementById("loginForm").classList.add("hidden");
+  document.getElementById("registerTab").className = "active";
+  document.getElementById("loginTab").className = "secondary";
+});
+
+document.getElementById("registerForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("registerButton");
+  button.disabled = true;
+  button.textContent = "Creating account...";
+
+  try {
+    const fullName = document.getElementById("fullName").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const email = document.getElementById("registerEmail").value.trim();
+    const password = document.getElementById("registerPassword").value;
+
+    const { data, error } = await supabaseClient.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name: fullName,
+          phone: phone
+        }
+      }
+    });
+
+    if (error) throw error;
+
+    if (data.session) {
+      await loadDashboard(data.user);
+    } else {
+      showMessage(
+        "authMessage",
+        "Your account was created. Please log in using your email and password.",
+        "success"
+      );
+      document.getElementById("loginTab").click();
+    }
+
+  } catch (error) {
+    showMessage("authMessage", error.message, "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Create My Free Account";
+  }
+});
+
+document.getElementById("loginForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+  button.textContent = "Logging in...";
+
+  try {
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    await loadDashboard(data.user);
+
+  } catch (error) {
+    showMessage("authMessage", error.message, "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Login to My Account";
+  }
+});
+
+async function loadDashboard(user) {
+  currentMember = user;
+
+  const { data: member, error } = await supabaseClient
+    .from("members")
+    .select("id, full_name, phone, referral_code")
+    .eq("id", user.id)
+    .single();
+
+  if (error) {
+    showMessage("authMessage", "Account found, but your member profile could not load: " + error.message, "error");
+    return;
+  }
+
+  document.getElementById("authCard").classList.add("hidden");
+  document.getElementById("welcome").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+
+  document.getElementById("greeting").textContent =
+    "Welcome, " + (member.full_name || "SGC Rewards Member");
+
+  document.getElementById("referralCode").textContent = member.referral_code;
+
+  await loadMemberRecords();
+}
+
+async function loadMemberRecords() {
+  if (!currentMember) return;
+
+  const [referralsResult, commissionsResult, payoutsResult] = await Promise.all([
+    supabaseClient.from("referrals")
+      .select("id, customer_name, service_interest, status, created_at")
+      .eq("referrer_id", currentMember.id)
+      .order("created_at", { ascending: false }),
+
+    supabaseClient.from("commissions")
+      .select("amount, status, created_at")
+      .eq("member_id", currentMember.id)
+      .order("created_at", { ascending: false }),
+
+    supabaseClient.from("payout_requests")
+      .select("amount, status, mpesa_phone, created_at")
+      .eq("member_id", currentMember.id)
+      .order("created_at", { ascending: false })
+  ]);
+
+  const referrals = referralsResult.data || [];
+  const commissions = commissionsResult.data || [];
+  const payouts = payoutsResult.data || [];
+
+  document.getElementById("referralCount").textContent = referrals.length;
+
+  const approved = commissions
+    .filter(item => item.status === "approved")
+    .reduce((sum, item) => sum + Number(item.amount), 0);
+
+  const paid = commissions
+    .filter(item => item.status === "paid")
+    .reduce((sum, item) => sum + Number(item.amount), 0);
+
+  document.getElementById("approvedTotal").textContent = formatMoney(approved);
+  document.getElementById("paidTotal").textContent = formatMoney(paid);
+
+  const referralList = document.getElementById("referralList");
+  referralList.replaceChildren();
+
+  if (!referrals.length) {
+    referralList.textContent = "You have not submitted any referrals yet.";
+  } else {
+    referrals.forEach(item => {
+      addRecord(
+        referralList,
+        item.customer_name || "Customer referral",
+        (item.service_interest || "Service not specified") + " · " +
+        new Date(item.created_at).toLocaleDateString(),
+        item.status
+      );
+    });
+  }
+
+  const commissionList = document.getElementById("commissionList");
+  commissionList.replaceChildren();
+
+  if (!commissions.length) {
+    commissionList.textContent = "Your commission records will appear here after referrals are reviewed.";
+  } else {
+    commissions.forEach(item => {
+      addRecord(
+        commissionList,
+        formatMoney(item.amount),
+        new Date(item.created_at).toLocaleDateString(),
+        item.status
+      );
+    });
+  }
+
+  const payoutList = document.getElementById("payoutList");
+  payoutList.replaceChildren();
+
+  if (!payouts.length) {
+    payoutList.textContent = "No payout requests yet.";
+  } else {
+    payouts.forEach(item => {
+      addRecord(
+        payoutList,
+        formatMoney(item.amount),
+        item.mpesa_phone + " · " + new Date(item.created_at).toLocaleDateString(),
+        item.status
+      );
+    });
+  }
+}
+
+document.getElementById("referralForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("referralButton");
+  button.disabled = true;
+  button.textContent = "Submitting...";
+
+  try {
+    const { error } = await supabaseClient.from("referrals").insert({
+      referrer_id: currentMember.id,
+      customer_name: document.getElementById("customerName").value.trim(),
+      customer_phone: document.getElementById("customerPhone").value.trim(),
+      service_interest: document.getElementById("serviceInterest").value
+    });
+
+    if (error) throw error;
+
+    showMessage("referralMessage", "Referral submitted successfully. It is now awaiting review.", "success");
+    document.getElementById("referralForm").reset();
+    await loadMemberRecords();
+
+  } catch (error) {
+    showMessage("referralMessage", error.message, "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Submit Referral";
+  }
+});
+
+document.getElementById("payoutForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("payoutButton");
+  button.disabled = true;
+  button.textContent = "Submitting...";
+
+  try {
+    const amount = Number(document.getElementById("payoutAmount").value);
+    const mpesaPhone = document.getElementById("mpesaPhone").value.trim();
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+      throw new Error("Enter a valid payout amount.");
+    }
+
+    const { error } = await supabaseClient.from("payout_requests").insert({
+      member_id: currentMember.id,
+      amount,
+      mpesa_phone: mpesaPhone
+    });
+
+    if (error) throw error;
+
+    showMessage("payoutMessage", "Your payout request has been submitted for review.", "success");
+    document.getElementById("payoutForm").reset();
+    await loadMemberRecords();
+
+  } catch (error) {
+    showMessage("payoutMessage", error.message, "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Submit Payout Request";
+  }
+});
+
+document.getElementById("copyCodeButton").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(
+      document.getElementById("referralCode").textContent
+    );
+    alert("Your referral code has been copied.");
+  } catch {
+    alert("Please select and copy your referral code manually.");
+  }
+});
+
+document.getElementById("shareButton").addEventListener("click", () => {
+  const code = document.getElementById("referralCode").textContent;
+  const message =
+    "Hello! I recommend Street Gadgets Care for phone and laptop repairs, sales and accessories. When contacting them, please mention my referral code: " +
+    code +
+    ". Thank you!";
+
+  window.open(
+    "https://wa.me/?text=" + encodeURIComponent(message),
+    "_blank",
+    "noopener"
+  );
+});
+
+document.getElementById("logoutButton").addEventListener("click", async () => {
+  await supabaseClient.auth.signOut();
+  currentMember = null;
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("authCard").classList.remove("hidden");
+  document.getElementById("welcome").classList.remove("hidden");
+  document.getElementById("loginForm").reset();
+  document.getElementById("registerForm").reset();
+  document.getElementById("loginTab").click();
+});
+
+async function checkExistingSession() {
+  const { data } = await supabaseClient.auth.getSession();
+
+  if (data.session) {
+    await loadDashboard(data.session.user);
+  }
+}
+
+if (SUPABASE_PUBLISHABLE_KEY === "sb_publishable_bm4AGSO5gUJDFyht6bvWRA_6jwu7l_h") {
+  showMessage(
+    "authMessage",
+    "The application still needs its Supabase Publishable key. Add it in the connection section of index.html.",
+    "error"
+  );
+} else {
+  checkExistingSession();
+}
+</script>
 
 </body>
 </html>
