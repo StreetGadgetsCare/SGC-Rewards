@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>SGC Rewards | Street Gadgets Care</title>
+  <meta name="description" content="Join SGC Rewards, refer customers to Street Gadgets Care and earn rewards. Joining is free.">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f7fa;
+      color: #172033;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #101827;
+      color: white;
+      padding: 19px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: .4px;
+    }
+
+    .brand span {
+      color: #f5b82e;
+    }
+
+    .tagline {
+      font-size: 11px;
+      color: #cbd5e1;
+      letter-spacing: 1.4px;
+    }
+
+    .hero {
+      background: #101827;
+      color: white;
+      padding: 75px 7% 85px;
+      text-align: center;
+    }
+
+    .label {
+      display: inline-block;
+      color: #f5b82e;
+      border: 1px solid #64748b;
+      border-radius: 30px;
+      padding: 6px 17px;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 6vw, 57px);
+      line-height: 1.13;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .hero h1 span {
+      color: #f5b82e;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 22px auto 30px;
+      color: #d4dbe5;
+      font-size: 16px;
+    }
+
+    .button {
+      display: inline-block;
+      background: #f5b82e;
+      color: #101827;
+      padding: 13px 27px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .button:hover {
+      background: #ffd36b;
+    }
+
+    .free-note {
+      margin-top: 15px;
+      color: #cbd5e1;
+      font-size: 13px;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 55px 6%;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .section-heading h2 {
+      font-size: 29px;
+      color: #101827;
+      margin-bottom: 8px;
+    }
+
+    .section-heading p {
+      color: #64748b;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .step {
+      background: white;
+      border: 1px solid #e5eaf0;
+      border-radius: 12px;
+      padding: 25px;
+    }
+
+    .step-number {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #fff3d5;
+      color: #9a6500;
+      font-weight: 800;
+      margin-bottom: 15px;
+    }
+
+    .step h3 {
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .step p {
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    .join-section {
+      background: white;
+      border: 1px solid #e5eaf0;
+      border-radius: 12px;
+      padding: 35px 22px;
+      text-align: center;
+      margin-top: 48px;
+    }
+
+    .join-section h2 {
+      margin-bottom: 10px;
+      font-size: 26px;
+    }
+
+    .join-section p {
+      color: #64748b;
+      max-width: 600px;
+      margin: 0 auto 20px;
+    }
+
+    .coming-soon {
+      display: inline-block;
+      background: #eef2f7;
+      color: #475569;
+      padding: 8px 15px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    footer {
+      background: #101827;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 27px 15px;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: white;
+    }
+
+    @media (max-width: 700px) {
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 58px 6%;
+      }
+
+      header {
+        padding: 17px 5%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div>
+      <div class="brand">SGC <span>REWARDS</span></div>
+      <div class="tagline">STREET GADGETS CARE</div>
+    </div>
+    <div class="tagline">REPAIR . RELIABLE . TRUSTED</div>
+  </header>
+
+  <section class="hero">
+    <div class="label">WELCOME TO SGC REWARDS</div>
+
+    <h1>Refer. Earn. <span>Get Rewarded.</span></h1>
+
+    <p>
+      Share the services of Street Gadgets Care with friends,
+      family and businesses. Make referrals, track your progress
+      and earn commissions on qualifying customers.
+    </p>
+
+    <a href="#join" class="button">JOIN FOR FREE</a>
+
+    <div class="free-note">Simple participation. No joining fee.</div>
+  </section>
+
+  <main>
+    <section>
+      <div class="section-heading">
+        <h2>How SGC Rewards Works</h2>
+        <p>Three simple steps to get started.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Join the Programme</h3>
+          <p>Create your rewards account and receive your unique referral code.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Refer Customers</h3>
+          <p>Share your referral code with people who need our services.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Earn Rewards</h3>
+          <p>Track qualifying referrals, commissions and your rewards progress.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="join-section" id="join">
+      <h2>Your Referrals Can Earn You Rewards.</h2>
+      <p>
+        SGC Rewards is being prepared. Account registration,
+        referral tracking and rewards features will be available
+        once the application setup is complete.
+      </p>
+      <span class="coming-soon">REGISTRATION COMING SOON</span>
+    </section>
+  </main>
+
+  <footer>
+    <strong>STREET GADGETS CARE</strong>
+    <p>REPAIR . RELIABLE . TRUSTED</p>
+    <p>© <span id="year"></span> Street Gadgets Care. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
