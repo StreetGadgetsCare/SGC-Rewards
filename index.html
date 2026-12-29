@@ -691,9 +691,12 @@ checkExistingSession();
  async function changeAccountEmail() {
   const newEmail = "streetgadgetscare@gmail.com";
 
-  const { data, error } = await supabaseClient.auth.updateUser({
-    email: newEmail
-  });
+  const { data, error } = await supabaseClient.auth.updateUser(
+    { email: newEmail },
+    {
+      emailRedirectTo: "https://streetgadgetscare.github.io/SGC-Rewards/"
+    }
+  );
 
   if (error) {
     alert("Email update failed: " + error.message);
@@ -701,7 +704,7 @@ checkExistingSession();
   }
 
   alert("Email change requested. Check " + newEmail + " for a verification message.");
-} 
+}
 </script>
 
 </body>
