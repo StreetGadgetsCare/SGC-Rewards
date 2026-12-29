@@ -88,7 +88,24 @@ footer strong{color:white}
     <label>Password</label>
     <input id="loginPassword" type="password" required autocomplete="current-password">
     <button type="submit" id="loginButton">Login to My Account</button>
+    <button type="button" id="forgotPasswordButton">Forgot Password?</button>
   </form>
+  <div id="resetPasswordSection" style="display:none;">
+  <h2>Set New Password</h2>
+  <form id="resetPasswordForm">
+    <label>New password</label>
+    <input
+      id="newPassword"
+      type="password"
+      minlength="8"
+      required
+      autocomplete="new-password"
+    >
+    <button type="submit" id="resetPasswordButton">
+      Update Password
+    </button>
+  </form>
+</div>
 
   <form id="registerForm" class="hidden">
     <h2>Create Your Free Account</h2>
@@ -238,9 +255,49 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_PUBLISHABLE_KEY
 );
-
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (event === "PASSWORD_RECOVERY") {
+    document.getElementById("loginForm").style.display = "none";
+    document.getElementById("resetPasswordSection").style.display = "block";
+  }
+});
 let currentMember = null;
+document.getElementById("resetPasswordForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
 
+  const button = document.getElementById("resetPasswordButton");
+  const newPassword = document.getElementById("newPassword").value;
+
+  button.disabled = true;
+  button.textContent = "Updating Password...";
+
+  try {
+    const { error } = await supabaseClient.auth.updateUser({
+      password: newPassword
+    });
+
+    if (error) throw error;
+
+    await supabaseClient.auth.signOut();
+
+    document.getElementById("resetPasswordSection").style.display = "none";
+    document.getElementById("loginForm").style.display = "block";
+
+    showMessage(
+      "authMessage",
+      "Password updated successfully. You can now log in.",
+      "success"
+    );
+
+    document.getElementById("newPassword").value = "";
+
+  } catch (error) {
+    showMessage("authMessage", error.message, "error");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Update Password";
+  }
+});
 function showMessage(elementId, message, type) {
   const el = document.getElementById(elementId);
   el.textContent = message;
@@ -359,7 +416,25 @@ document.getElementById("loginForm").addEventListener("submit", async (event) =>
     button.textContent = "Login to My Account";
   }
 });
+document.getElementById("forgotPasswordButton").addEventListener("click", async () => {
+  const email = "ghub0400@gmail.com";
 
+  try {
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+      redirectTo: "https://streetgadgetscare.github.io/SGC-Rewards/"
+    });
+
+    if (error) throw error;
+
+    showMessage(
+      "authMessage",
+      "Password recovery email sent to streetgadgetscare@gmail.com. Please check your inbox.",
+      "success"
+    );
+  } catch (error) {
+    showMessage("authMessage", error.message, "error");
+  }
+});
 async function loadDashboard(user) {
   currentMember = user;
 
