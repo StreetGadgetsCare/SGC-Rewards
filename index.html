@@ -133,10 +133,10 @@ footer strong{color:white}
   <div class="card">
     <h2 id="greeting">My Dashboard</h2>
     <p class="muted">Welcome to your Street Gadgets Care Rewards account.</p>
-    <div class="actions">
-      <button class="secondary" id="logoutButton" type="button">Logout</button>
-    </div>
-  </div>
+   <div class="actions">
+  <button class="secondary" id="logoutButton" type="button">Logout</button>
+  <button type="button" onclick="changeAccountEmail()">Change Account Email</button>
+</div>
 
   <div class="stats">
     <div class="stat">
@@ -688,6 +688,20 @@ async function checkExistingSession() {
 
 /* Start the application. */
 checkExistingSession();
+ async function changeAccountEmail() {
+  const newEmail = "streetgadgetscare@gmail.com";
+
+  const { data, error } = await supabaseClient.auth.updateUser({
+    email: newEmail
+  });
+
+  if (error) {
+    alert("Email update failed: " + error.message);
+    return;
+  }
+
+  alert("Email change requested. Check " + newEmail + " for a verification message.");
+} 
 </script>
 
 </body>
