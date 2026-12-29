@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -90,22 +89,23 @@ footer strong{color:white}
     <button type="submit" id="loginButton">Login to My Account</button>
     <button type="button" id="forgotPasswordButton">Forgot Password?</button>
   </form>
+
   <div id="resetPasswordSection" style="display:none;">
-  <h2>Set New Password</h2>
-  <form id="resetPasswordForm">
-    <label>New password</label>
-    <input
-      id="newPassword"
-      type="password"
-      minlength="8"
-      required
-      autocomplete="new-password"
-    >
-    <button type="submit" id="resetPasswordButton">
-      Update Password
-    </button>
-  </form>
-</div>
+    <h2>Set New Password</h2>
+    <form id="resetPasswordForm">
+      <label>New password</label>
+      <input
+        id="newPassword"
+        type="password"
+        minlength="8"
+        required
+        autocomplete="new-password"
+      >
+      <button type="submit" id="resetPasswordButton">
+        Update Password
+      </button>
+    </form>
+  </div>
 
   <form id="registerForm" class="hidden">
     <h2>Create Your Free Account</h2>
@@ -249,19 +249,24 @@ document.getElementById("year").textContent = new Date().getFullYear();
 ========================================= */
 
 const SUPABASE_URL = "https://xxfuypuesvfpfkyxeqwu.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = sb_publishable_bm4AGSO5gUJDFyht6bvWRA_6jwu7l_h";
+
+/* Keep your existing Supabase Publishable key between these quotation marks. */
+const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_EXISTING_PUBLISHABLE_KEY_HERE";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_PUBLISHABLE_KEY
 );
+
 supabaseClient.auth.onAuthStateChange((event, session) => {
   if (event === "PASSWORD_RECOVERY") {
     document.getElementById("loginForm").style.display = "none";
     document.getElementById("resetPasswordSection").style.display = "block";
   }
 });
+
 let currentMember = null;
+
 document.getElementById("resetPasswordForm").addEventListener("submit", async (event) => {
   event.preventDefault();
 
@@ -298,6 +303,7 @@ document.getElementById("resetPasswordForm").addEventListener("submit", async (e
     button.textContent = "Update Password";
   }
 });
+
 function showMessage(elementId, message, type) {
   const el = document.getElementById(elementId);
   el.textContent = message;
@@ -416,6 +422,7 @@ document.getElementById("loginForm").addEventListener("submit", async (event) =>
     button.textContent = "Login to My Account";
   }
 });
+
 document.getElementById("forgotPasswordButton").addEventListener("click", async () => {
   const email = "ghub0400@gmail.com";
 
@@ -428,13 +435,14 @@ document.getElementById("forgotPasswordButton").addEventListener("click", async 
 
     showMessage(
       "authMessage",
-      "Password recovery email sent to streetgadgetscare@gmail.com. Please check your inbox.",
+      "Password recovery email sent to ghub0400@gmail.com. Please check your inbox.",
       "success"
     );
   } catch (error) {
     showMessage("authMessage", error.message, "error");
   }
 });
+
 async function loadDashboard(user) {
   currentMember = user;
 
@@ -656,15 +664,9 @@ async function checkExistingSession() {
   }
 }
 
-if (SUPABASE_PUBLISHABLE_KEY === "sb_publishable_bm4AGSO5gUJDFyht6bvWRA_6jwu7l_h") {
-  showMessage(
-    "authMessage",
-    "The application still needs its Supabase Publishable key. Add it in the connection section of index.html.",
-    "error"
-  );
-} else {
-  checkExistingSession();
-}
+/* Start the application and check for an existing login session. */
+checkExistingSession();
+
 </script>
 
 </body>
